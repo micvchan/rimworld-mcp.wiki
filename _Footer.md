@@ -1,0 +1,1 @@
+AI-assisted project · MIT · Maintainer [micvchan](https://github.com/micvchan) — before filing an issue, read [Issue triage](Issue-Triage) / [Issue 处理规范](Issue-Triage-zh). Replies drafted by the assistant say so.

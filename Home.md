@@ -19,6 +19,7 @@ Built for a concrete situation: several hundred mods, RimWorld 1.6 and 1.7 insta
 | **[External tools](External-Tools)** | RimArcho, the workshop, decompilers — who overwrites whose files, in what order |
 | **[Pairing with RimworldDataServer](RimworldDataServer)** | what the data side owns, what this side owns, and the handoff between them |
 | **[Automated test loop](Testing)** | starting the game, reading the log delta, `pass` / `warn` / `fail_fast` — and which part is still manual |
+| **[Runtime errata](Runtime-Errata)** | 628 mods on 1.7 measured twice: the Vulkan fallback ratchet, 244 load-time errors that are not crashes, and the patch target that silently does nothing |
 | **[Mod safety](Mod-Safety)** | packageId collisions that hide a stolen mod, and a fingerprint ledger that notices when a DLL changes |
 | **[Security model](Security)** | what these tools execute, what they never execute, and how to check a mod before you run it |
 | **[FAQ](FAQ)** | what it does not do, and why |
@@ -46,7 +47,7 @@ No network calls at runtime, nothing uploaded, no telemetry. Caches live under `
 ## Source and releases
 
 - Code, full README (English and 中文): [github.com/micvchan/rimworld-mcp](https://github.com/micvchan/rimworld-mcp)
-- Prebuilt binaries: [releases](https://github.com/micvchan/rimworld-mcp/releases)
+- Prebuilt binaries: none published yet — build from source as described in [CONTRIBUTING](https://github.com/micvchan/rimworld-mcp/blob/master/CONTRIBUTING.md#releasing). The [releases](https://github.com/micvchan/rimworld-mcp/releases) page fills up one version at a time, and only when a version is worth downloading.
 - Questions and half-working setups: [discussions](https://github.com/micvchan/rimworld-mcp/discussions)
 - Bugs: [issues](https://github.com/micvchan/rimworld-mcp/issues)
 

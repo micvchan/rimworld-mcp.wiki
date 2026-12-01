@@ -19,6 +19,7 @@
 | **[外部程序](External-Tools-zh)** | RimArcho、工坊、反编译器——谁覆盖谁的文件，什么顺序 |
 | **[与 RimworldDataServer 搭配](RimworldDataServer-zh)** | 数据侧管什么、这边管什么、中间怎么交接 |
 | **[自动测试回路](Testing-zh)** | 启动游戏、读日志增量、`pass` / `warn` / `fail_fast`，以及哪一段仍然要人来做 |
+| **[运行期错误台账](Runtime-Errata-zh)** | 628 个模组的 1.7 实测两轮：Vulkan 降级如何一级级锁死、244 条载入期 ERROR 为何不是崩溃、以及悄悄失效的补丁目标 |
 | **[模组安全](Mod-Safety-zh)** | 会藏住盗用模组的 packageId 撞车，以及能发现 DLL 变动的指纹台账 |
 | **[安全模型](Security-zh)** | 这些工具会执行什么、永远不执行什么、怎么在跑之前先看一个模组 |
 | **[FAQ](FAQ-zh)** | 它不做什么，以及为什么 |
@@ -46,7 +47,7 @@
 ## 源码与发布
 
 - 代码与完整 README（英文与中文）：[github.com/micvchan/rimworld-mcp](https://github.com/micvchan/rimworld-mcp)
-- 预编译包：[releases](https://github.com/micvchan/rimworld-mcp/releases)
+- 预编译包：暂未发布，按 [CONTRIBUTING](https://github.com/micvchan/rimworld-mcp/blob/master/CONTRIBUTING.md#releasing) 自行构建。[releases](https://github.com/micvchan/rimworld-mcp/releases) 一次只上一个版本，且有值得下载的东西才会上。
 - 提问与半成品配置：[discussions](https://github.com/micvchan/rimworld-mcp/discussions)
 - Bug：[issues](https://github.com/micvchan/rimworld-mcp/issues)
 

@@ -18,6 +18,7 @@ Built for a concrete situation: several hundred mods, RimWorld 1.6 and 1.7 insta
 | **[Compatible mods](Compatible-Mods)** | by category: save encoding, patch frameworks, preloaders — and which tool handles each |
 | **[External tools](External-Tools)** | RimArcho, the workshop, decompilers — who overwrites whose files, in what order |
 | **[Pairing with RimworldDataServer](RimworldDataServer)** | what the data side owns, what this side owns, and the handoff between them |
+| **[Automated test loop](Testing)** | starting the game, reading the log delta, `pass` / `warn` / `fail_fast` — and which part is still manual |
 | **[Security model](Security)** | what these tools execute, what they never execute, and how to check a mod before you run it |
 | **[FAQ](FAQ)** | what it does not do, and why |
 
@@ -27,7 +28,7 @@ Built for a concrete situation: several hundred mods, RimWorld 1.6 and 1.7 insta
 | --- | --- | --- |
 | `rimworld-log` | 5 | a 100k-line log collapsed into attributable error signatures, each naming the mod behind it |
 | `rimworld-loadout` | 11 | mod list, load-order health, dry-run sorting, save-vs-config matching, porting 1.6 mods to 1.7, save encoding |
-| `rimworld-build` | 11 | building mods, static API verification, batch audit, cross-tool attribution, suspicious-file and script scanning |
+| `rimworld-build` | 16 | building mods, static API verification, batch audit, cross-tool attribution, suspicious-file and script scanning, game launch / smoke test, mod scaffolding |
 
 They are independent. Install only what you need — they share path conventions and the same `_State` cache directory.
 

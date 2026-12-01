@@ -13,6 +13,8 @@ Built for a concrete situation: several hundred mods, RimWorld 1.6 and 1.7 insta
 | **[Troubleshooting](Troubleshooting)** | it cannot find my install, nothing is attributed, the save broke |
 | **[Cookbook](Cookbook)** | real tasks, the exact calls, what the output means |
 | **[Compatibility layer](Compatibility-Layer)** | how 1.6 mods run on 1.7 and old saves keep loading |
+| **[Compatible mods](Compatible-Mods)** | by category: save encoding, patch frameworks, preloaders — and which tool handles each |
+| **[External tools](External-Tools)** | RimArcho, the workshop, decompilers — who overwrites whose files, in what order |
 | **[Security model](Security)** | what these tools execute, what they never execute, and how to check a mod before you run it |
 | **[FAQ](FAQ)** | what it does not do, and why |
 
@@ -21,7 +23,7 @@ Built for a concrete situation: several hundred mods, RimWorld 1.6 and 1.7 insta
 | server | tools | what it is for |
 | --- | --- | --- |
 | `rimworld-log` | 5 | a 100k-line log collapsed into attributable error signatures, each naming the mod behind it |
-| `rimworld-loadout` | 9 | mod list, load-order health, dry-run sorting, save-vs-config matching, porting 1.6 mods to 1.7 |
+| `rimworld-loadout` | 11 | mod list, load-order health, dry-run sorting, save-vs-config matching, porting 1.6 mods to 1.7, save encoding |
 | `rimworld-build` | 11 | building mods, static API verification, batch audit, cross-tool attribution, suspicious-file and script scanning |
 
 They are independent. Install only what you need — they share path conventions and the same `_State` cache directory.

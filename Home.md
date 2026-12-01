@@ -1,4 +1,6 @@
 
+**English** | [中文](Home-zh)
+
 Three standalone [MCP](https://modelcontextprotocol.io) servers that turn the slowest parts of RimWorld mod troubleshooting into tool calls.
 
 Built for a concrete situation: several hundred mods, RimWorld 1.6 and 1.7 installed side by side, one broken type flooding the log with thousands of lines, and every config change costing a game launch to verify.

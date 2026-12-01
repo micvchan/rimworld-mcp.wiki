@@ -1,4 +1,6 @@
 
+**English** | [中文](External-Tools-zh)
+
 # External tools
 
 Things that sit outside RimWorld, touch the same files these servers read and write, and can therefore undo each other's work. Knowing the order they act in is more useful than knowing any one of them in detail.

@@ -1,4 +1,6 @@
 
+**English** | [中文](FAQ-zh)
+
 # FAQ
 
 ## Does it need the game running?

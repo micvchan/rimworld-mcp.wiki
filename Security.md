@@ -1,4 +1,6 @@
 
+**English** | [中文](Security-zh)
+
 # Security model
 
 These tools read mod files on your machine and report on them. That includes files you did not write: workshop downloads, other people's releases, zips from a forum thread. So the honest question is not "is it safe" but "what exactly does it run".

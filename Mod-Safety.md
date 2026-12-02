@@ -40,11 +40,40 @@ It also lists packageIds that do not look like packageIds: no dot, characters ou
 
 If you have no ledger yet and just want a starting point, `check_fingerprint` with `seed: true` snapshots the current state. That snapshot says "this is what it looks like now" — it does **not** say "this is clean". Clean is what `scan_mod` in `rimworld-build` is for.
 
+## Offline batch scan: `ModHealthScan.ps1`
+
+`check_shadow` / `check_fingerprint` are interactive checks you call through the MCP. A separate offline batch script, `ModHealthScan.ps1`, walks every mod folder on disk and scores by evidence, producing JSON (for tools), Markdown (for people), and a TSV the in-game warning reads. Evidence falls in five layers:
+
+- **DLL**: launching external processes, registry access, file deletion, network download, runtime assembly loading, obfuscator markers.
+- **XML**: `removeAll` wipes, wildcard-xpath removal, over-reaching replacement under `Defs/`.
+- **Structure**: closed-source DLL, no 1.7 declaration, missing author, missing description.
+- **Naming**: same name under a different packageId, near-identical names, several mods sharing one name prefix template.
+- **Text**: short or missing description, placeholder/TODO wording, duplicated description across mods.
+
+Naming and text signals are **weak by design**: they add weight but never set a high level on their own. They answer "looks suspicious", not "is malicious".
+
+## Community red flags: coverage matrix
+
+The red flags community threads list, mapped to what this toolkit covers today:
+
+| # | Community red flag | Covered where | Offline? |
+| --- | --- | --- | --- |
+| 1 | AI cover / textures / text; mods share a naming template | Scanner does name-template clustering, duplicate-description and placeholder checks; AI-generated images themselves cannot be judged offline | Partial |
+| 2 | Private profile, low Steam level | None; needs the workshop author page online | No |
+| 3 | Few subscriptions with suspiciously low or high ratings (bought votes), comments closed | None; needs workshop subscribers, vote ratio, comment flag online | No |
+| 4 | One changelog entry but two update dates | None; needs the workshop update history online | No |
+| 5 | Copy-paste impersonator of a popular mod | `check_shadow` (packageId collision + workshop id vs folder mismatch) plus scanner same-name / near-name comparison | Yes |
+| 6 | Latent payload: clean at first, poisoned in a later update | `check_fingerprint` compares against the validated DLL hash baseline; **covering resource files (XML / textures / configs) in the ledger is a known gap** | Partial |
+| 7 | Report a popular mod off, then re-upload under the same name | Same as #5: packageId shadowing + name collision | Yes |
+
+For a well-known author whose account was hijacked to upload stolen work: locally we can only see whether the packageId author segment and name line up; **account identity cannot be verified offline** — same online limitation as #2.
+
 ## What this cannot do
 
 - **It cannot stop a mod from running.** The DLL executes when the game loads it; nothing here has a hook into assembly loading.
 - **It cannot prove a mod is clean.** `check_fingerprint` compares against a state you once accepted; if that state was already compromised, it will keep saying "consistent". Static scanning finds shapes, not intent.
 - **It cannot see what a mod downloads at runtime.** A clean-looking DLL that fetches a payload later is out of reach of any offline check.
-- **It cannot fix the ambiguity, only report it.** When two folders claim one id, delete one — the tool tells you which two, and that they collide, not which is safe.
+- **It cannot fix the ambiguity, only report it.** When two folders claim one id, delete one — the tool tells you which two collide on which id, not which is safe.
+- **It cannot see workshop-side data.** Subscribers, vote ratio, comment flag, author level and privacy, update history, and whether a cover is AI-generated all require reading the workshop page online; an offline scan must not fake those judgments from local clues.
 
 So the workflow it supports is: scan before enabling, fingerprint after verifying, re-check after every update. Order of operations matters more than any one check.
